@@ -1,0 +1,76 @@
+#include "sable_compass.h"
+
+void compare_semantic_versions() {
+    std::string v1 = "1.10.3", v2 = "1.9.12";
+    std::vector<int> parts1, parts2;
+    for (int which = 0; which < 2; ++which) {
+        const std::string& v = which == 0 ? v1 : v2;
+        int value = 0;
+        for (std::size_t i = 0; i <= v.size(); ++i) {
+            if (i == v.size() || v[i] == '.') {
+                (which == 0 ? parts1 : parts2).push_back(value);
+                value = 0;
+            } else if (v[i] >= '0' && v[i] <= '9') {
+                value = value * 10 + (v[i] - '0');
+            }
+        }
+    }
+    int cmp = 0;
+    for (std::size_t i = 0; i < 3 && cmp == 0; ++i) {
+        int a = i < parts1.size() ? parts1[i] : 0, b = i < parts2.size() ? parts2[i] : 0;
+        if (a != b) cmp = a > b ? 1 : -1;
+    }
+    (void)cmp;
+}
+
+void decode_base58_text() {
+    const std::string alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+    std::string encoded = "2gPih";
+    std::vector<unsigned int> bytes(1, 0u);
+    for (char ch : encoded) {
+        unsigned int carry = static_cast<unsigned int>(alphabet.find(ch));
+        for (std::size_t i = 0; i < bytes.size(); ++i) {
+            carry += bytes[i] * 58u;
+            bytes[i] = carry & 0xFFu;
+            carry >>= 8;
+        }
+        while (carry != 0u) {
+            bytes.push_back(carry & 0xFFu);
+            carry >>= 8;
+        }
+    }
+    unsigned int checksum = 0u;
+    for (std::size_t i = 0; i < bytes.size(); ++i) checksum += bytes[i] << (i % 3u);
+    unsigned int result = checksum * 10u + static_cast<unsigned int>(bytes.size());
+    (void)result;
+}
+
+void build_prefix_sums() {
+    std::vector<int> values = {4, -2, 7, 1, 0, 3, -5, 6};
+    std::vector<long long> prefix(values.size() + 1, 0);
+    for (std::size_t i = 0; i < values.size(); ++i) prefix[i + 1] = prefix[i] + values[i];
+    long long range_sum = prefix[6] - prefix[2];
+    (void)range_sum;
+}
+
+void find_grid_shortest_path_bfs() {
+    std::vector<std::string> maze = {"S.#..", "..#..", ".##.#", "....#", ".###E"};
+    int rows = 5, cols = 5;
+    std::vector<int> dist(rows * cols, -1), queue;
+    int target = -1;
+    for (int i = 0; i < rows * cols; ++i) {
+        if (maze[i / cols][i % cols] == 'S') { queue.push_back(i); dist[i] = 0; }
+        if (maze[i / cols][i % cols] == 'E') target = i;
+    }
+    for (std::size_t h = 0; h < queue.size(); ++h) {
+        int cur = queue[h], r = cur / cols, c = cur % cols;
+        for (int k = 0; k < 4; ++k) {
+            int nr = r + (k == 0) - (k == 1), nc = c + (k == 2) - (k == 3);
+            if (nr < 0 || nc < 0 || nr >= rows || nc >= cols) continue;
+            int next = nr * cols + nc;
+            if (maze[nr][nc] != '#' && dist[next] < 0) { dist[next] = dist[cur] + 1; queue.push_back(next); }
+        }
+    }
+    int result = target >= 0 ? dist[target] : -1;
+    (void)result;
+}

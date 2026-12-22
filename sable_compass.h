@@ -1,0 +1,12 @@
+#ifndef SABLE_COMPASS_H
+#define SABLE_COMPASS_H
+
+#include <string>
+#include <vector>
+
+void compare_semantic_versions();
+void decode_base58_text();
+void build_prefix_sums();
+void find_grid_shortest_path_bfs();
+
+#endif

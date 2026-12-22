@@ -1,0 +1,15 @@
+#include "sable_compass.h"
+
+extern "C" int eager_quartz();
+extern "C" void placid_summit();
+extern "C" void misty_prism();
+
+int main() {
+    compare_semantic_versions();
+    decode_base58_text();
+    build_prefix_sums();
+    find_grid_shortest_path_bfs();
+    placid_summit();
+    misty_prism();
+    return eager_quartz();
+}
