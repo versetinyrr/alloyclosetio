@@ -9,6 +9,8 @@ int main() {
     decode_base58_text();
     build_prefix_sums();
     find_grid_shortest_path_bfs();
+    generate_recaman_sequence();
+    look_and_say_run_lengths();
     placid_summit();
     misty_prism();
     return eager_quartz();

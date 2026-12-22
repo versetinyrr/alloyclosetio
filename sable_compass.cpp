@@ -74,3 +74,33 @@ void find_grid_shortest_path_bfs() {
     int result = target >= 0 ? dist[target] : -1;
     (void)result;
 }
+
+void generate_recaman_sequence() {
+    std::vector<long long> seq = {0};
+    for (int n = 1; n <= 60; ++n) {
+        long long candidate = seq.back() - n;
+        bool used = false;
+        for (long long v : seq) used = used || v == candidate;
+        if (candidate > 0 && !used) seq.push_back(candidate);
+        else seq.push_back(seq.back() + n);
+    }
+    long long last = seq.back();
+    (void)last;
+}
+
+void look_and_say_run_lengths() {
+    std::string digits = "111221";
+    std::vector<int> runs;
+    std::string symbols;
+    for (std::size_t i = 0; i < digits.size();) {
+        std::size_t j = i;
+        while (j < digits.size() && digits[j] == digits[i]) ++j;
+        runs.push_back(static_cast<int>(j - i));
+        symbols.push_back(digits[i]);
+        i = j;
+    }
+    int total = 0;
+    for (int r : runs) total += r;
+    (void)total;
+    (void)symbols;
+}

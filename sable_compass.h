@@ -8,5 +8,7 @@ void compare_semantic_versions();
 void decode_base58_text();
 void build_prefix_sums();
 void find_grid_shortest_path_bfs();
+void generate_recaman_sequence();
+void look_and_say_run_lengths();
 
 #endif
