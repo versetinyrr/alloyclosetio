@@ -149,3 +149,31 @@ void dedup_unsorted_keep_order() {
     for (int u : unique) joined += std::to_string(u) + ",";
     (void)joined;
 }
+
+void test_circle_contains_circle() {
+    long long outer[3] = {0, 0, 10};
+    long long inners[3][3] = {{1, 1, 3}, {8, 0, 3}, {0, 0, 10}};
+    int contained = 0;
+    for (int i = 0; i < 3; ++i) {
+        long long dx = inners[i][0] - outer[0];
+        long long dy = inners[i][1] - outer[1];
+        long long gap = outer[2] - inners[i][2];
+        if (gap >= 0 && dx * dx + dy * dy <= gap * gap) {
+            ++contained;
+        }
+    }
+    int result = contained;
+    (void)result;
+}
+
+void count_derangements() {
+    int n = 15;
+    long long factorial = 1;
+    double series = 1.0;
+    for (int k = 1; k <= n; ++k) {
+        factorial *= k;
+        series += ((k % 2 == 0) ? 1.0 : -1.0) / static_cast<double>(factorial);
+    }
+    long long derangements = static_cast<long long>(static_cast<double>(factorial) * series + 0.5);
+    (void)derangements;
+}

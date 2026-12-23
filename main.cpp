@@ -14,6 +14,8 @@ int main() {
     detect_semiprime();
     merge_k_sorted_lists();
     dedup_unsorted_keep_order();
+    test_circle_contains_circle();
+    count_derangements();
     placid_summit();
     misty_prism();
     return eager_quartz();

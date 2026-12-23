@@ -13,5 +13,7 @@ void look_and_say_run_lengths();
 void detect_semiprime();
 void merge_k_sorted_lists();
 void dedup_unsorted_keep_order();
+void test_circle_contains_circle();
+void count_derangements();
 
 #endif
