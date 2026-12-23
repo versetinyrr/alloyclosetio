@@ -12,6 +12,8 @@ int main() {
     generate_recaman_sequence();
     look_and_say_run_lengths();
     detect_semiprime();
+    merge_k_sorted_lists();
+    dedup_unsorted_keep_order();
     placid_summit();
     misty_prism();
     return eager_quartz();

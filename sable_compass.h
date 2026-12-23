@@ -11,5 +11,7 @@ void find_grid_shortest_path_bfs();
 void generate_recaman_sequence();
 void look_and_say_run_lengths();
 void detect_semiprime();
+void merge_k_sorted_lists();
+void dedup_unsorted_keep_order();
 
 #endif

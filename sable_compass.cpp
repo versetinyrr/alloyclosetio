@@ -115,3 +115,37 @@ void detect_semiprime() {
     bool semiprime = (omega == 2);
     (void)semiprime;
 }
+
+void merge_k_sorted_lists() {
+    std::vector<std::vector<int>> lists = {{2, 6, 9}, {1, 4, 5, 12}, {3, 7}, {0, 8, 10, 11, 13}};
+    std::vector<std::size_t> cursor(lists.size(), 0);
+    std::vector<int> output;
+    while (true) {
+        int chosen = -1;
+        for (std::size_t k = 0; k < lists.size(); ++k) {
+            if (cursor[k] >= lists[k].size()) continue;
+            if (chosen < 0 || lists[k][cursor[k]] < lists[static_cast<std::size_t>(chosen)][cursor[static_cast<std::size_t>(chosen)]])
+                chosen = static_cast<int>(k);
+        }
+        if (chosen < 0) break;
+        std::size_t c = static_cast<std::size_t>(chosen);
+        output.push_back(lists[c][cursor[c]]);
+        ++cursor[c];
+    }
+    (void)output.size();
+}
+
+void dedup_unsorted_keep_order() {
+    std::vector<int> raw = {7, 2, 7, 9, 2, 4, 9, 1, 4, 7};
+    std::vector<int> unique;
+    for (int value : raw) {
+        bool seen = false;
+        for (int u : unique) {
+            if (u == value) { seen = true; break; }
+        }
+        if (!seen) unique.push_back(value);
+    }
+    std::string joined;
+    for (int u : unique) joined += std::to_string(u) + ",";
+    (void)joined;
+}
