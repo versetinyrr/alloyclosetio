@@ -15,5 +15,7 @@ void merge_k_sorted_lists();
 void dedup_unsorted_keep_order();
 void test_circle_contains_circle();
 void count_derangements();
+void simulate_lfsr_sequence_period();
+void longest_common_prefix_list();
 
 #endif

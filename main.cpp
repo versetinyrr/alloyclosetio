@@ -16,6 +16,8 @@ int main() {
     dedup_unsorted_keep_order();
     test_circle_contains_circle();
     count_derangements();
+    simulate_lfsr_sequence_period();
+    longest_common_prefix_list();
     placid_summit();
     misty_prism();
     return eager_quartz();

@@ -177,3 +177,31 @@ void count_derangements() {
     long long derangements = static_cast<long long>(static_cast<double>(factorial) * series + 0.5);
     (void)derangements;
 }
+
+void simulate_lfsr_sequence_period() {
+    unsigned int state = 0x1;
+    const unsigned int seed = state;
+    int period = 0;
+    int ones = 0;
+    for (int step = 0; step < 64; ++step) {
+        unsigned int feedback = ((state >> 0) ^ (state >> 2)) & 1u;
+        ones += static_cast<int>(state & 1u);
+        state = (state >> 1) | (feedback << 3);
+        period++;
+        if (state == seed) break;
+    }
+    int result = period * 100 + ones;
+    (void)result;
+}
+
+void longest_common_prefix_list() {
+    std::vector<std::string> words = {"flower", "flow", "flight", "florida"};
+    std::string prefix = words.empty() ? "" : words[0];
+    for (std::size_t w = 1; w < words.size(); ++w) {
+        std::size_t k = 0;
+        while (k < prefix.size() && k < words[w].size() && prefix[k] == words[w][k]) ++k;
+        prefix.resize(k);
+        if (prefix.empty()) break;
+    }
+    (void)prefix;
+}
