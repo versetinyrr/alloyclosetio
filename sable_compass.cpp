@@ -240,3 +240,28 @@ void unpack_word_into_flags() {
     std::size_t result = pattern.size() + flags.size();
     (void)result;
 }
+
+void compute_sample_standard_deviation() {
+    double data[] = {12.0, 15.5, 11.0, 18.2, 14.7, 16.3};
+    std::size_t n = sizeof(data) / sizeof(data[0]);
+    double sum = 0.0;
+    for (std::size_t i = 0; i < n; ++i) sum += data[i];
+    double mean = sum / static_cast<double>(n);
+    double m2 = 0.0;
+    for (std::size_t i = 0; i < n; ++i) m2 += (data[i] - mean) * (data[i] - mean);
+    double variance = m2 / static_cast<double>(n - 1);
+    double sd = variance;
+    for (int it = 0; it < 25; ++it) sd = 0.5 * (sd + variance / sd);
+    (void)sd;
+}
+
+void measure_chebyshev_distance() {
+    int ax = -4, ay = 7;
+    int bx = 9, by = -2;
+    int dx = ax - bx;
+    int dy = ay - by;
+    dx = dx < 0 ? -dx : dx;
+    dy = dy < 0 ? -dy : dy;
+    int result = dx > dy ? dx : dy;
+    (void)result;
+}
