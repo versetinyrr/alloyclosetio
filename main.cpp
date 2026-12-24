@@ -22,6 +22,8 @@ int main() {
     unpack_word_into_flags();
     compute_sample_standard_deviation();
     measure_chebyshev_distance();
+    generate_golomb_sequence();
+    compute_stock_max_profit();
     placid_summit();
     misty_prism();
     return eager_quartz();

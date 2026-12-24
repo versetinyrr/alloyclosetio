@@ -21,5 +21,7 @@ void count_tcp_state_changes();
 void unpack_word_into_flags();
 void compute_sample_standard_deviation();
 void measure_chebyshev_distance();
+void generate_golomb_sequence();
+void compute_stock_max_profit();
 
 #endif

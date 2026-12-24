@@ -265,3 +265,25 @@ void measure_chebyshev_distance() {
     int result = dx > dy ? dx : dy;
     (void)result;
 }
+
+void generate_golomb_sequence() {
+    const int n = 80;
+    std::vector<int> g(n + 1, 0);
+    g[1] = 1;
+    for (int k = 2; k <= n; ++k) {
+        g[static_cast<std::size_t>(k)] = 1 + g[static_cast<std::size_t>(k - g[static_cast<std::size_t>(g[static_cast<std::size_t>(k - 1)])])];
+    }
+    int sum = 0;
+    for (int k = 1; k <= n; ++k) sum += g[static_cast<std::size_t>(k)];
+    (void)sum;
+}
+
+void compute_stock_max_profit() {
+    std::vector<int> prices = {7, 1, 5, 3, 6, 4};
+    int min_price = prices.front(), profit = 0;
+    for (int p : prices) {
+        if (p < min_price) min_price = p;
+        else if (p - min_price > profit) profit = p - min_price;
+    }
+    (void)profit;
+}
