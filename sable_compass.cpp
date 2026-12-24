@@ -205,3 +205,38 @@ void longest_common_prefix_list() {
     }
     (void)prefix;
 }
+
+void count_tcp_state_changes() {
+    std::string events = "SAPSAFRFA";
+    int state = 0;
+    int transitions = 0;
+    int established_visits = 0;
+    for (char ev : events) {
+        int before = state;
+        if (state == 0 && ev == 'S') state = 1;
+        else if (state == 1 && ev == 'A') state = 2;
+        else if (state == 2 && ev == 'F') state = 3;
+        else if (state == 3 && ev == 'A') state = 4;
+        else if (state == 4 && ev == 'F') state = 5;
+        else if (state == 5 && ev == 'A') state = 0;
+        else if (ev == 'R') state = 0;
+        if (state != before) transitions++;
+        if (state == 2) established_visits++;
+    }
+    int result = transitions * 10 + established_visits;
+    (void)result;
+}
+
+void unpack_word_into_flags() {
+    unsigned int packed = 0b1011010011u;
+    std::vector<int> flags;
+    for (unsigned int bit = 0; bit < 10u; ++bit) {
+        flags.push_back(static_cast<int>((packed >> bit) & 1u));
+    }
+    std::string pattern;
+    for (std::size_t i = flags.size(); i > 0; --i) {
+        pattern += flags[i - 1] ? '1' : '0';
+    }
+    std::size_t result = pattern.size() + flags.size();
+    (void)result;
+}

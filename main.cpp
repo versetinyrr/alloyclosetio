@@ -18,6 +18,8 @@ int main() {
     count_derangements();
     simulate_lfsr_sequence_period();
     longest_common_prefix_list();
+    count_tcp_state_changes();
+    unpack_word_into_flags();
     placid_summit();
     misty_prism();
     return eager_quartz();

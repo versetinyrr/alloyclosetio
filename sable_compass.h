@@ -17,5 +17,7 @@ void test_circle_contains_circle();
 void count_derangements();
 void simulate_lfsr_sequence_period();
 void longest_common_prefix_list();
+void count_tcp_state_changes();
+void unpack_word_into_flags();
 
 #endif
