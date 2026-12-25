@@ -25,5 +25,7 @@ void generate_golomb_sequence();
 void compute_stock_max_profit();
 void enumerate_submasks_ascending();
 void detect_square_free();
+void encode_hamming74_codeword();
+void compute_island_perimeter();
 
 #endif

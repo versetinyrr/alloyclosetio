@@ -26,6 +26,8 @@ int main() {
     compute_stock_max_profit();
     enumerate_submasks_ascending();
     detect_square_free();
+    encode_hamming74_codeword();
+    compute_island_perimeter();
     placid_summit();
     misty_prism();
     return eager_quartz();

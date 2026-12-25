@@ -321,3 +321,29 @@ void detect_square_free() {
     }
     (void)square_free;
 }
+
+void encode_hamming74_codeword() {
+    unsigned int data = 0b1011u;
+    unsigned int d1 = (data >> 3) & 1u, d2 = (data >> 2) & 1u, d3 = (data >> 1) & 1u, d4 = data & 1u;
+    unsigned int p1 = d1 ^ d2 ^ d4;
+    unsigned int p2 = d1 ^ d3 ^ d4;
+    unsigned int p3 = d2 ^ d3 ^ d4;
+    unsigned int codeword = (p1 << 6) | (p2 << 5) | (d1 << 4) | (p3 << 3) | (d2 << 2) | (d3 << 1) | d4;
+    unsigned int result = codeword;
+    (void)result;
+}
+
+void compute_island_perimeter() {
+    std::vector<std::vector<int>> grid = {{0, 1, 0, 0}, {1, 1, 1, 0}, {0, 1, 0, 0}, {1, 1, 0, 0}};
+    int perimeter = 0;
+    int rows = static_cast<int>(grid.size()), cols = static_cast<int>(grid[0].size());
+    for (int r = 0; r < rows; ++r)
+        for (int c = 0; c < cols; ++c) {
+            if (!grid[r][c]) continue;
+            perimeter += 4;
+            if (r > 0 && grid[r - 1][c]) perimeter -= 2;
+            if (c > 0 && grid[r][c - 1]) perimeter -= 2;
+        }
+    int result = perimeter;
+    (void)result;
+}
