@@ -23,5 +23,7 @@ void compute_sample_standard_deviation();
 void measure_chebyshev_distance();
 void generate_golomb_sequence();
 void compute_stock_max_profit();
+void enumerate_submasks_ascending();
+void detect_square_free();
 
 #endif

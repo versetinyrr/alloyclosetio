@@ -24,6 +24,8 @@ int main() {
     measure_chebyshev_distance();
     generate_golomb_sequence();
     compute_stock_max_profit();
+    enumerate_submasks_ascending();
+    detect_square_free();
     placid_summit();
     misty_prism();
     return eager_quartz();

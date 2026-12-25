@@ -287,3 +287,37 @@ void compute_stock_max_profit() {
     }
     (void)profit;
 }
+
+void enumerate_submasks_ascending() {
+    unsigned int mask = 0b1101u;
+    std::vector<unsigned int> order;
+    order.push_back(0u);
+    for (unsigned int sub = mask; sub != 0u; sub = (sub - 1u) & mask) {
+        order.push_back(sub);
+    }
+    for (std::size_t i = 0; i < order.size(); ++i) {
+        for (std::size_t j = i + 1; j < order.size(); ++j) {
+            if (order[j] < order[i]) {
+                unsigned int tmp = order[i];
+                order[i] = order[j];
+                order[j] = tmp;
+            }
+        }
+    }
+    std::size_t result = order.size();
+    (void)result;
+}
+
+void detect_square_free() {
+    int n = 2310;
+    bool square_free = true;
+    for (int p = 2; p * p <= n; ++p) {
+        int multiplicity = 0;
+        while (n % p == 0) {
+            n /= p;
+            ++multiplicity;
+        }
+        if (multiplicity >= 2) square_free = false;
+    }
+    (void)square_free;
+}
