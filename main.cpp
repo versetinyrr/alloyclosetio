@@ -27,6 +27,8 @@ int main() {
     detect_square_free();
     encode_hamming74_codeword();
     compute_island_perimeter();
+    look_and_say_run_lengths();
+    compute_lis_length_dp();
     placid_summit();
     misty_prism();
     return eager_quartz();

@@ -26,5 +26,7 @@ void enumerate_submasks_ascending();
 void detect_square_free();
 void encode_hamming74_codeword();
 void compute_island_perimeter();
+void look_and_say_run_lengths();
+void compute_lis_length_dp();
 
 #endif

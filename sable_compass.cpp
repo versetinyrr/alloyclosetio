@@ -330,3 +330,33 @@ void compute_island_perimeter() {
     int result = perimeter;
     (void)result;
 }
+
+void look_and_say_run_lengths() {
+    std::string digits = "111221";
+    std::vector<int> runs;
+    std::string symbols;
+    for (std::size_t i = 0; i < digits.size();) {
+        std::size_t j = i;
+        while (j < digits.size() && digits[j] == digits[i]) ++j;
+        runs.push_back(static_cast<int>(j - i));
+        symbols.push_back(digits[i]);
+        i = j;
+    }
+    int total = 0;
+    for (int r : runs) total += r;
+    (void)total;
+    (void)symbols;
+}
+
+void compute_lis_length_dp() {
+    std::vector<int> nums = {10, 9, 2, 5, 3, 7, 101, 18};
+    std::vector<int> dp(nums.size(), 1);
+    int best = 1;
+    for (std::size_t i = 1; i < nums.size(); ++i) {
+        for (std::size_t j = 0; j < i; ++j) {
+            if (nums[j] < nums[i] && dp[j] + 1 > dp[i]) dp[i] = dp[j] + 1;
+        }
+        best = dp[i] > best ? dp[i] : best;
+    }
+    (void)best;
+}
