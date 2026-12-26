@@ -10,7 +10,6 @@ int main() {
     build_prefix_sums();
     find_grid_shortest_path_bfs();
     generate_recaman_sequence();
-    look_and_say_run_lengths();
     detect_semiprime();
     merge_k_sorted_lists();
     dedup_unsorted_keep_order();
